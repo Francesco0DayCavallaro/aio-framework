@@ -2,7 +2,7 @@
 
 **All-In-One Binary Analysis Framework**
 
-####**DISCLAIMER: For authorized security research and educational purposes only**
+###**DISCLAIMER: For authorized security research and educational purposes only**
 
 Unifies four powerful tools into a single cohesive library and CLI:
 
