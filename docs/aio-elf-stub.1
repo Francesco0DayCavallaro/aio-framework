@@ -1,0 +1,33 @@
+.\" Manpage for aio elf-stub
+.TH AIO-ELF-STUB 1 "2026-12-02" "AIO Framework 1.0.0" "User Commands"
+.SH NAME
+aio elf-stub \- Generate freestanding ELF binaries
+.SH SYNOPSIS
+.B aio elf-stub
+[\fIoptions\fR]
+.SH OPTIONS
+.TP
+.B -a, --arch \fIARCH\fR
+Architecture: x86_64, aarch64 (default: x86_64)
+.TP
+.B -o, --output \fIFILE\fR
+Output ELF path (default: freestanding.elf)
+.TP
+.B -s, --strip
+Strip symbols (default: on)
+.TP
+.B --no-strip
+Keep symbols
+.TP
+.B -i, --inspect
+Show disassembly
+.TP
+.B -h, --help
+Show help
+.SH EXAMPLES
+.TP
+Generate x86_64 stub
+.B aio elf-stub --arch x86_64 --output stub.elf
+.TP
+Generate AArch64 stub with inspection
+.B aio elf-stub --arch aarch64 --output stub.elf --inspect

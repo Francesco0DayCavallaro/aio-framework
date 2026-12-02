@@ -1,0 +1,46 @@
+.\" Manpage for aio
+.TH AIO 1 "2026-12-02" "AIO Framework 1.0.0" "User Commands"
+.SH NAME
+aio \- All-In-One Binary Analysis Framework
+.SH SYNOPSIS
+.B aio
+[\fIcommand\fR] [\fIoptions\fR]
+.SH DESCRIPTION
+AIO Framework unifies ELF stub generation, Ghidra headless triage, heap visualization,
+shellcode kit, and a web-based GUI into a single tool.
+.SH COMMANDS
+.TP
+.B elf-stub
+Generate freestanding ELF binaries
+.TP
+.B triage
+Run Ghidra headless analysis
+.TP
+.B heap
+Analyze heap allocators (glibc, jemalloc, slab)
+.TP
+.B shellcode
+Encode, decode, generate shellcode
+.TP
+.B gui
+Start web-based GUI server
+.SH GLOBAL OPTIONS
+.TP
+.B -h, --help
+Show help message
+.TP
+.B -v, --version
+Show version
+.SH FILES
+.TP
+.I /usr/local/aio/bin/aio
+Main executable
+.TP
+.I /usr/local/aio/lib/libaio-*.so
+Shared libraries
+.SH SEE ALSO
+.BR aio-elf-stub (1),
+.BR aio-triage (1),
+.BR aio-heap (1),
+.BR aio-shellcode (1),
+.BR aio-gui (1)

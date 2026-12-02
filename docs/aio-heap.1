@@ -1,0 +1,48 @@
+.\" Manpage for aio heap
+.TH AIO-HEAP 1 "2026-12-02" "AIO Framework 1.0.0" "User Commands"
+.SH NAME
+aio heap \- Analyze heap allocators
+.SH SYNOPSIS
+.B aio heap
+[\fIoptions\fR]
+.SH OPTIONS
+.TP
+.B -p, --pid \fIPID\fR
+Target process ID (ptrace backend)
+.TP
+.B -c, --core \fIFILE\fR
+ELF coredump file
+.TP
+.B -v, --vmcore \fIFILE\fR
+Kernel vmcore file
+.TP
+.B --vmlinux \fIFILE\fR
+vmlinux for symbols (vmcore)
+.TP
+.B -a, --allocator \fITYPE\fR
+Allocator: glibc, jemalloc, slab (default: glibc)
+.TP
+.B -f, --format \fIFMT\fR
+Output format: json, graphml, summary, raw (default: summary)
+.TP
+.B -o, --output \fIFILE\fR
+Output file (default: stdout)
+.TP
+.B --pretty
+Pretty print JSON
+.TP
+.B --include-data
+Include chunk/user data
+.TP
+.B -h, --help
+Show help
+.SH EXAMPLES
+.TP
+Live process glibc heap
+.B aio heap --pid 1234 --allocator glibc --format json --pretty
+.TP
+Core dump analysis
+.B aio heap --core core.dump --allocator glibc --format json -o report.json
+.TP
+Kernel slab analysis
+.B aio heap --vmcore /var/crash/vmcore --vmlinux /boot/vmlinux --allocator slab

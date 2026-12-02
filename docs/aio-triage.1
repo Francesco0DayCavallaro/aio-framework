@@ -1,0 +1,40 @@
+.\" Manpage for aio triage
+.TH AIO-TRIAGE 1 "2026-12-02" "AIO Framework 1.0.0" "User Commands"
+.SH NAME
+aio triage \- Run Ghidra headless analysis
+.SH SYNOPSIS
+.B aio triage
+[\fIoptions\fR]
+.SH OPTIONS
+.TP
+.B -b, --binary \fIFILE\fR
+Binary to analyze (required)
+.TP
+.B -o, --output \fIDIR\fR
+Output directory (default: .)
+.TP
+.B -g, --ghidra \fIPATH\fR
+Ghidra install directory (default: $GHIDRA_INSTALL_DIR)
+.TP
+.B -t, --timeout \fISEC\fR
+Timeout in seconds (default: 300)
+.TP
+.B --json \fIFILE\fR
+Write JSON report
+.TP
+.B --md \fIFILE\fR
+Write Markdown report
+.TP
+.B -h, --help
+Show help
+.SH ENVIRONMENT
+.TP
+.B GHIDRA_INSTALL_DIR
+Path to Ghidra installation (required if not passed via -g)
+.SH EXAMPLES
+.TP
+Basic triage
+.B aio triage --binary /path/to/binary --output .
+.TP
+With custom Ghidra and JSON output
+.B aio triage -b /bin/ls -g /opt/ghidra --json report.json

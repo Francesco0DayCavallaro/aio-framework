@@ -1,0 +1,17 @@
+@PACKAGE_INIT@
+
+include(CMakeFindDependencyMacro)
+
+# Find dependencies
+find_dependency(Threads REQUIRED)
+
+# Import targets
+include("${CMAKE_CURRENT_LIST_DIR}/aio-targets.cmake")
+
+# Version check
+if(AIO_VERSION VERSION_LESS "@PROJECT_VERSION@")
+    message(FATAL_ERROR "AIO version mismatch: expected @PROJECT_VERSION@, found ${AIO_VERSION}")
+endif()
+
+set(AIO_INCLUDE_DIRS "@PACKAGE_INCLUDE_INSTALL_DIR@")
+set(AIO_LIBRARY_DIRS "@PACKAGE_LIB_INSTALL_DIR@")

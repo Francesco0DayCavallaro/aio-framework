@@ -1,0 +1,91 @@
+"""
+AIO Framework - All-In-One Binary Analysis Framework
+Python bindings for ELF stub generation, Ghidra triage, heap visualization, shellcode kit, and GUI.
+"""
+
+from .aio_core import (
+    version, version_string,
+    Error, strerror, last_error,
+    Arch, arch_from_string, arch_to_string, arch_ptr_size,
+    MemBackend, mem_open, mem_read, mem_type,
+    ELF64Ehdr, ELF64Phdr, elf64_parse, elf64_find_section,
+)
+
+from .aio_elf_stub import (
+    Arch as ElfStubArch,
+    Config as ElfStubConfig,
+    generate, generate_simple,
+)
+
+from .aio_shellcode import (
+    Arch as ScArch,
+    Template, Encoder,
+    TemplateConfig, EncoderContext,
+    template_generate, encode, decode, polymorphic, find_key,
+    decoder_stub, bad_bytes_default,
+)
+
+from .aio_heap_viz import (
+    Allocator, Backend, Format, GlibcBinType,
+    Context, Arena, Chunk, Bin, Cache, Stats, OutputOpts,
+    open_pid, open_core, open_vmcore, close,
+    glibc_main_arena, glibc_thread_arena, glibc_arena_count, glibc_get_bin,
+    chunk_addr, chunk_size, chunk_is_free, chunk_is_mmap, chunk_is_arena,
+    chunk_fd, chunk_bk,
+    jemalloc_arena_count, jemalloc_arena, jemalloc_arena_addr,
+    jemalloc_arena_nbins, jemalloc_bin,
+    slab_find_cache, cache_name, cache_object_size, cache_addr,
+    stats_new, collect_stats,
+    stats_total_arenas, stats_total_chunks, stats_free_chunks,
+    stats_total_bytes, stats_free_bytes, stats_largest_free,
+    stats_mmap_regions, stats_mmap_bytes,
+    dump_stats,
+)
+
+from .aio_triage import (
+    Config as TriageConfig,
+    Metadata, Segment, Import, CallSite, SuspiciousString, Result,
+    run, run_to_files,
+)
+
+from .aio_gui import (
+    Config as GuiConfig,
+    Server,
+    run as gui_run, start as gui_start, stop as gui_stop,
+)
+
+__version__ = version_string()
+
+__all__ = [
+    # Core
+    "version", "version_string", "Error", "strerror", "last_error",
+    "Arch", "arch_from_string", "arch_to_string", "arch_ptr_size",
+    "MemBackend", "mem_open", "mem_read", "mem_type",
+    "ELF64Ehdr", "ELF64Phdr", "elf64_parse", "elf64_find_section",
+    # ELF Stub
+    "ElfStubArch", "ElfStubConfig", "generate", "generate_simple",
+    # Shellcode
+    "ScArch", "Template", "Encoder", "TemplateConfig", "EncoderContext",
+    "template_generate", "encode", "decode", "polymorphic", "find_key",
+    "decoder_stub", "bad_bytes_default",
+    # Heap
+    "Allocator", "Backend", "Format", "GlibcBinType",
+    "Context", "Arena", "Chunk", "Bin", "Cache", "Stats", "OutputOpts",
+    "open_pid", "open_core", "open_vmcore", "close",
+    "glibc_main_arena", "glibc_thread_arena", "glibc_arena_count", "glibc_get_bin",
+    "chunk_addr", "chunk_size", "chunk_is_free", "chunk_is_mmap", "chunk_is_arena",
+    "chunk_fd", "chunk_bk",
+    "jemalloc_arena_count", "jemalloc_arena", "jemalloc_arena_addr",
+    "jemalloc_arena_nbins", "jemalloc_bin",
+    "slab_find_cache", "cache_name", "cache_object_size", "cache_addr",
+    "stats_new", "collect_stats",
+    "stats_total_arenas", "stats_total_chunks", "stats_free_chunks",
+    "stats_total_bytes", "stats_free_bytes", "stats_largest_free",
+    "stats_mmap_regions", "stats_mmap_bytes",
+    "dump_stats",
+    # Triage
+    "TriageConfig", "Metadata", "Segment", "Import", "CallSite", "SuspiciousString", "Result",
+    "run", "run_to_files",
+    # GUI
+    "GuiConfig", "Server", "gui_run", "gui_start", "gui_stop",
+]

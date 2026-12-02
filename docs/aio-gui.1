@@ -1,0 +1,33 @@
+.\" Manpage for aio gui
+.TH AIO-GUI 1 "2026-12-02" "AIO Framework 1.0.0" "User Commands"
+.SH NAME
+aio gui \- Start web-based GUI server
+.SH SYNOPSIS
+.B aio gui
+[\fIoptions\fR]
+.SH OPTIONS
+.TP
+.B -p, --port \fIPORT\fR
+Port to listen on (default: 8080)
+.TP
+.B -b, --bind \fIADDR\fR
+Bind address (default: 127.0.0.1)
+.TP
+.B --no-browser
+Don't auto-open browser
+.TP
+.B -v, --verbose
+Verbose logging
+.TP
+.B -h, --help
+Show help
+.SH EXAMPLES
+.TP
+Start GUI on default port
+.B aio gui
+.TP
+Start on custom port/bind
+.B aio gui --port 9090 --bind 0.0.0.0
+.TP
+Start without opening browser
+.B aio gui --no-browser --verbose
